@@ -49,11 +49,10 @@ groups:
   - 🇸🇬 新加坡节点
   pick: null
 - name: 🎮 平台商店
-  why: 看账户地区
+  why: 账户是日区，只放日本节点，断线也不会换到别的地区
+  only: 🇯🇵 日本节点
   options:
   - 🇯🇵 日本节点
-  - 🇰🇷 韩国节点
-  - 🇸🇬 新加坡节点
   - 🎯 全球直连
   pick:
     url: https://store.steampowered.com/

@@ -12,6 +12,8 @@ def check(p):
     errors = [f"重名：{n}" for n in set(names) if names.count(n) > 1]
     for g in p["groups"] + p["base_groups"]:
         errors += [f"{g['name']} 引用了不存在的组 {o}" for o in g.get("options", []) if o not in names and o != "DIRECT"]
+    filters = {g["name"] for g in p["base_groups"] if g.get("filter")}
+    errors += [f"{g['name']} 的 only 必须是带筛选的地区组" for g in p["groups"] if "only" in g and g["only"] not in filters]
     if [s["section"] for s in p["rules"]] != SECTIONS:
         errors.append("规则段的名称或顺序不对")
     items = [i for s in p["rules"] for i in s["items"]]
@@ -39,6 +41,7 @@ def check(p):
 
 
 def ini(p):
+    filters = {g["name"]: g.get("filter") for g in p["base_groups"]}
     out = [";由 policy.yaml 生成，不要手改", "[custom]"]
     for s in p["rules"]:
         out.append(f";{s['section']}" + (f"：{s['note']}" if "note" in s else ""))
@@ -56,7 +59,7 @@ def ini(p):
                 body = "[]FINAL"
             out.append(f"ruleset={i['to']},{body}")
     for g in p["groups"]:
-        out.append("custom_proxy_group=" + "`".join([g["name"], "select", *("[]" + o for o in g["options"]), ".*"]))
+        out.append("custom_proxy_group=" + "`".join([g["name"], "select", *("[]" + o for o in g["options"]), filters[g["only"]] if "only" in g else ".*"]))
     for g in p["base_groups"]:
         tail = [g["filter"]] if "filter" in g else ["[]" + o for o in g["options"]]
         if g["type"] == "url-test":
