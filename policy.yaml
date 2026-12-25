@@ -58,7 +58,7 @@ groups:
     url: https://store.steampowered.com/
     expected: '200'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
@@ -370,7 +370,7 @@ groups:
     url: https://ani.gamer.com.tw/
     expected: '200'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
