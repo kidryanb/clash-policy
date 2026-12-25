@@ -328,15 +328,6 @@
       "mbps": 10,
       "udp": 0
     },
-    "🔀 非标端口": {
-      "url": "https://www.gstatic.com/generate_204",
-      "expected": "204",
-      "apply": true,
-      "takeover": true,
-      "better": false,
-      "udp": 0,
-      "mbps": 10
-    },
     "🐟 漏网之鱼": {
       "url": "https://www.gstatic.com/generate_204",
       "expected": "204",

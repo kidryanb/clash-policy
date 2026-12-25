@@ -456,19 +456,13 @@ groups:
   - 🇰🇷 韩国节点
   pick: null
 - name: 🔀 非标端口
-  why: 80、443 以外的其余流量
+  why: 80、443 以外的其余流量。默认跟随游戏联机，按 IP 直连的对战流量才会和匹配走同一个节点，所以 NAS 不单独选
   options:
+  - 🎮 游戏联机
   - 🐟 漏网之鱼
   - 🎯 全球直连
   - 🇯🇵 日本手动选择
-  pick:
-    url: https://www.gstatic.com/generate_204
-    expected: '204'
-    apply: true
-    takeover: true
-    better: false
-    udp: 0
-    mbps: 10
+  pick: null
 - name: 🐟 漏网之鱼
   why: 前面都没匹配到的流量
   options:
