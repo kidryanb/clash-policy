@@ -62,6 +62,7 @@ def ini(p):
         if g["type"] == "url-test":
             tail += [g["url"], str(g["interval"])]
         out.append("custom_proxy_group=" + "`".join([g["name"], g["type"], *tail]))
+    out += ["enable_rule_generator=true", "overwrite_original_rules=true"]  # 用本模板的规则，丢弃机场自带规则
     return "\n".join(out) + "\n"
 
 
