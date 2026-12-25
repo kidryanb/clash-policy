@@ -1,0 +1,8 @@
+# 联机的认证、匹配和 NAT 检测域名。P2P 没有域名，由家里的设备规则负责，见 home/。
+payload:
+  - DOMAIN-SUFFIX,srv.nintendo.net
+  - DOMAIN-SUFFIX,baas.nintendo.com
+  - DOMAIN-SUFFIX,np.playstation.net
+  - DOMAIN-SUFFIX,xboxlive.com
+  - DOMAIN-SUFFIX,callofduty.com
+  - DOMAIN-SUFFIX,demonware.net

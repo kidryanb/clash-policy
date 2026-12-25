@@ -1,0 +1,665 @@
+# 总表：策略组、规则顺序、选节点要求都只在这里改，然后运行 python build.py
+own_base: https://raw.githubusercontent.com/kidryanb/clash-policy/main/rules/
+upstream_base: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/
+refresh: 28800
+groups:
+- name: 🚀 手动选择
+  why: 普通代理的默认出口，即时通讯、社交、电商、FCM 也用它
+  options:
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick:
+    url: https://www.gstatic.com/generate_204
+    expected: '204'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+- name: 🎮 游戏联机
+  why: 要 UDP、NAT 好、对局中不换；NS2 和 COD 共用一个节点
+  options:
+  - 🎯 全球直连
+  - 🇯🇵 日本节点
+  - 🇯🇵 日本手动选择
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  pick:
+    url: http://www.gstatic.com/generate_204
+    expected: '204'
+    apply: true
+    takeover: once
+    better: false
+    udp: 3
+    mbps: 10
+    need_udp: true
+    game: true
+    history: 0.5
+- name: 🎮 游戏下载
+  why: 看带宽，默认直连
+  options:
+  - 🎯 全球直连
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  pick: null
+- name: 🎮 平台商店
+  why: 看账户地区
+  options:
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🎯 全球直连
+  pick:
+    url: https://store.steampowered.com/
+    expected: '200'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+- name: 🤖 Claude
+  why: 限支持地区，出口要稳定
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick:
+    url: https://api.anthropic.com/v1/models
+    expected: '405'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+    unlock:
+      site: claude
+      regions:
+      - AD
+      - AE
+      - AG
+      - AL
+      - AM
+      - AO
+      - AR
+      - AT
+      - AU
+      - AZ
+      - BA
+      - BB
+      - BD
+      - BE
+      - BF
+      - BG
+      - BH
+      - BI
+      - BJ
+      - BN
+      - BO
+      - BR
+      - BS
+      - BT
+      - BW
+      - BZ
+      - CA
+      - CG
+      - CH
+      - CI
+      - CL
+      - CM
+      - CO
+      - CR
+      - CV
+      - CY
+      - CZ
+      - DE
+      - DJ
+      - DK
+      - DM
+      - DO
+      - DZ
+      - EC
+      - EE
+      - EG
+      - ES
+      - FI
+      - FJ
+      - FM
+      - FR
+      - GA
+      - GB
+      - GD
+      - GE
+      - GH
+      - GM
+      - GN
+      - GQ
+      - GR
+      - GT
+      - GW
+      - GY
+      - HN
+      - HR
+      - HT
+      - HU
+      - ID
+      - IE
+      - IL
+      - IN
+      - IQ
+      - IS
+      - IT
+      - JM
+      - JO
+      - JP
+      - KE
+      - KG
+      - KH
+      - KI
+      - KM
+      - KN
+      - KR
+      - KW
+      - KZ
+      - LA
+      - LB
+      - LC
+      - LI
+      - LK
+      - LR
+      - LS
+      - LT
+      - LU
+      - LV
+      - MA
+      - MC
+      - MD
+      - ME
+      - MG
+      - MH
+      - MK
+      - MN
+      - MR
+      - MT
+      - MU
+      - MV
+      - MW
+      - MX
+      - MY
+      - MZ
+      - NA
+      - NE
+      - NG
+      - NL
+      - 'NO'
+      - NP
+      - NR
+      - NZ
+      - OM
+      - PA
+      - PE
+      - PG
+      - PH
+      - PK
+      - PL
+      - PS
+      - PT
+      - PW
+      - PY
+      - QA
+      - RO
+      - RS
+      - RW
+      - SA
+      - SB
+      - SC
+      - SE
+      - SG
+      - SI
+      - SK
+      - SL
+      - SM
+      - SN
+      - SR
+      - ST
+      - SV
+      - SZ
+      - TD
+      - TG
+      - TH
+      - TJ
+      - TL
+      - TM
+      - TN
+      - TO
+      - TR
+      - TT
+      - TV
+      - TW
+      - TZ
+      - UA
+      - UG
+      - US
+      - UY
+      - UZ
+      - VA
+      - VC
+      - VN
+      - VU
+      - WS
+      - ZA
+      - ZM
+      - ZW
+- name: 🤖 ChatGPT
+  why: 限支持地区，出口要稳定
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick:
+    service: node-picker
+    url: https://api.openai.com/v1/models
+    expected: '401'
+    udp: 0.2
+    mbps: 5
+    better: false
+    takeover: false
+    unlock:
+      site: chatgpt
+      regions:
+      - US
+      - SG
+      - JP
+      - TW
+- name: 🤖 AI服务
+  why: Gemini 等其他 AI
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick:
+    url: https://gemini.google.com/
+    expected: '200'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+- name: 🎥 Netflix
+  why: 看解锁地区
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick:
+    url: https://www.netflix.com/title/81280792
+    expected: '405'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+- name: 🎥 DisneyPlus
+  why: 看解锁地区
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick:
+    url: https://www.disneyplus.com/
+    expected: '200'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+- name: 🎶 TikTok
+  why: 看解锁地区
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick:
+    url: https://www.tiktok.com/
+    expected: '200'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+- name: 📺 Bahamut
+  why: 只能用台湾出口
+  options:
+  - 🇼🇸 台湾节点
+  - 🚀 手动选择
+  - 🎯 全球直连
+  pick:
+    url: https://ani.gamer.com.tw/
+    expected: '200'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+- name: 🌎 国外媒体
+  why: YouTube、HBO、PrimeVideo、AppleTV+、Emby、Spotify 等，看带宽
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  - 🎯 全球直连
+  pick:
+    url: https://www.youtube.com/generate_204
+    expected: '204'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+    also:
+    - url: https://www.bbc.com/
+      expected: '200'
+- name: 🚀 GitHub
+  why: 下载和 API 都要通
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  - 🎯 全球直连
+  pick:
+    url: https://github.com/
+    expected: '200'
+    also:
+    - url: https://api.github.com/rate_limit
+      expected: '200'
+    udp: 0
+    mbps: 20
+    better: false
+    takeover: once
+    apply: true
+- name: 🇬 谷歌服务
+  why: 名称被 VPS 的 google-check 使用，不要改
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick:
+    url: https://www.google.com/
+    expected: '200'
+    also:
+    - url: https://www.google.com/maps
+      expected: '200'
+    apply: true
+    takeover: once
+    better: false
+    mbps: 10
+    udp: 0
+- name: 🍎 系统服务
+  why: 苹果、微软、测速，默认直连
+  options:
+  - 🎯 全球直连
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick: null
+- name: 🔀 非标端口
+  why: 80、443 以外的其余流量
+  options:
+  - 🐟 漏网之鱼
+  - 🎯 全球直连
+  - 🇯🇵 日本手动选择
+  pick:
+    url: https://www.gstatic.com/generate_204
+    expected: '204'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+- name: 🐟 漏网之鱼
+  why: 前面都没匹配到的流量
+  options:
+  - 🚀 手动选择
+  - ♻️ 自动选择
+  - 🎯 全球直连
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇼🇸 台湾节点
+  - 🇰🇷 韩国节点
+  pick:
+    url: https://www.gstatic.com/generate_204
+    expected: '204'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+base_groups:
+- name: ♻️ 自动选择
+  type: url-test
+  filter: .*
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300,,50
+- name: 🇭🇰 香港节点
+  type: url-test
+  filter: (?i)(?:🇭🇰|港|Hong ?Kong|九龙|Kowloon|新界|沙田|荃湾|葵涌|(?<![a-z])(?:HK|HKG)(?![a-z]))
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300,,50
+- name: 🇺🇸 美国节点
+  type: url-test
+  filter: (?i)(?:🇺🇸|美|波特兰|达拉斯|俄勒冈|俄勒岡|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|纽纽|亚特兰大|迈阿密|华盛顿|United ?States|America|(?<![a-z])(?:US|USA|JFK|EWR|IAD|ATL|ORD|MIA|NYC|LAX|SFO|SEA|DFW|SJC)(?![a-z]))
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300,,50
+- name: 🇯🇵 日本节点
+  type: url-test
+  filter: (?i)(?:🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|(?<!尼|-)日|Japan|关西|Kansai|(?<![a-z])(?:JP|JPN|NRT|HND|KIX|TYO|OSA)(?![a-z]))
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300,,50
+- name: 🇯🇵 日本手动选择
+  type: select
+  filter: (?i)(?:🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|(?<!尼|-)日|Japan|关西|Kansai|(?<![a-z])(?:JP|JPN|NRT|HND|KIX|TYO|OSA)(?![a-z]))
+  pick:
+    url: https://www.gstatic.com/generate_204
+    expected: '204'
+    apply: true
+    takeover: once
+    better: false
+    udp: 0
+    mbps: 10
+- name: 🇸🇬 新加坡节点
+  type: url-test
+  filter: (?i)(?:🇸🇬|(?<!隆)坡|狮城|Singapore|(?<![a-z])(?:SG|SIN)(?![a-z]))
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300,,50
+- name: 🇼🇸 台湾节点
+  type: url-test
+  filter: (?i)(?:🇹🇼|🇼🇸|台|臺|新北|彰化|Taiwan|(?<![a-z])(?:TW|TWN|TPE|ROC)(?![a-z]))
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300,,50
+- name: 🇰🇷 韩国节点
+  type: url-test
+  filter: (?i)(?:🇰🇷|Korea|首尔|韩|韓|春川|Chuncheon|(?<![a-z])(?:KR|KOR|ICN)(?![a-z]))
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300,,50
+- name: 🎯 全球直连
+  type: select
+  options:
+  - DIRECT
+rules:
+- section: 局域网
+  items:
+  - geosite: private
+    to: 🎯 全球直连
+  - geoip: private
+    to: 🎯 全球直连
+- section: 设备例外
+  note: 只在家里加，见 home/device-rules.example.yaml
+  items: []
+- section: 精确规则
+  items:
+  - own: download
+    to: 🎮 游戏下载
+  - upstream: Steam_CDN_Classical
+    to: 🎮 游戏下载
+  - geosite: category-game-platforms-download
+    to: 🎮 游戏下载
+  - own: store
+    to: 🎮 平台商店
+  - own: online
+    to: 🎮 游戏联机
+  - own: claude
+    to: 🤖 Claude
+  - upstream: Custom_Direct_Domain
+    format: domain
+    to: 🎯 全球直连
+  - upstream: Custom_Direct_Classical_IP
+    to: 🎯 全球直连
+  - upstream: Custom_Proxy_Domain
+    format: domain
+    to: 🚀 手动选择
+  - upstream: Custom_Proxy_Classical_IP
+    to: 🚀 手动选择
+  - geosite: google-cn
+    to: 🎯 全球直连
+  note: 下载须在联机之前；自己的规则在上游收录的直连域名之前
+- section: 通用分类
+  items:
+  - geosite: category-games@cn
+    to: 🎯 全球直连
+  - geosite: category-public-tracker
+    to: 🎯 全球直连
+  - geosite: category-communication
+    to: 🚀 手动选择
+  - geosite: category-social-media-!cn
+    to: 🚀 手动选择
+  - geosite: openai
+    to: 🤖 ChatGPT
+  - geosite: category-ai-!cn
+    to: 🤖 AI服务
+  - geosite: github
+    to: 🚀 GitHub
+  - geosite: category-speedtest
+    to: 🍎 系统服务
+  - geosite: steam
+    to: 🎮 平台商店
+  - geosite: playstation
+    to: 🎮 平台商店
+  - geosite: xbox
+    to: 🎮 平台商店
+  - geosite: nintendo
+    to: 🎮 平台商店
+  - geosite: youtube
+    to: 🌎 国外媒体
+  - geosite: apple-tvplus
+    to: 🌎 国外媒体
+  - geosite: apple
+    to: 🍎 系统服务
+  - geosite: microsoft
+    to: 🍎 系统服务
+  - geosite: googlefcm
+    to: 🚀 手动选择
+  - geosite: google
+    to: 🇬 谷歌服务
+  - geosite: tiktok
+    to: 🎶 TikTok
+  - geosite: netflix
+    to: 🎥 Netflix
+  - geosite: disney
+    to: 🎥 DisneyPlus
+  - geosite: hbo
+    to: 🌎 国外媒体
+  - geosite: primevideo
+    to: 🌎 国外媒体
+  - geosite: category-emby
+    to: 🌎 国外媒体
+  - geosite: spotify
+    to: 🌎 国外媒体
+  - geosite: bahamut
+    to: 📺 Bahamut
+  - geosite: category-games
+    to: 🎮 游戏联机
+  - geosite: category-entertainment
+    to: 🌎 国外媒体
+  - geosite: category-ecommerce
+    to: 🚀 手动选择
+  - geosite: gfw
+    to: 🚀 手动选择
+  - geoip: telegram
+    to: 🚀 手动选择
+  - geoip: twitter
+    to: 🚀 手动选择
+  - geoip: facebook
+    to: 🚀 手动选择
+  - geoip: google
+    to: 🇬 谷歌服务
+  - geoip: netflix
+    to: 🎥 Netflix
+- section: 国内直连
+  items:
+  - geosite: cn
+    to: 🎯 全球直连
+  - geoip: cn
+    to: 🎯 全球直连
+- section: 兜底
+  items:
+  - upstream: Custom_Port_Direct
+    to: 🔀 非标端口
+  - final: true
+    to: 🐟 漏网之鱼

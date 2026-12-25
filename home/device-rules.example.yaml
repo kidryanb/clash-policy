@@ -1,0 +1,6 @@
+# 设备例外：只放家里 OpenClash 自定义规则的最前面，不要把真实 IP 提交到公开仓库。
+# 先固定设备 IP，再替换 NS2_IP、COD_IP。3074 需进一局看连接记录确认；主机版 COD 改用 NS2 的写法。
+rules:
+  - GEOIP,private,🎯 全球直连,no-resolve
+  - AND,((SRC-IP-CIDR,NS2_IP/32),(NETWORK,UDP),(NOT,((DST-PORT,53/443)))),🎮 游戏联机
+  - AND,((SRC-IP-CIDR,COD_IP/32),(NETWORK,UDP),(SRC-PORT,3074),(NOT,((DST-PORT,53/443)))),🎮 游戏联机
