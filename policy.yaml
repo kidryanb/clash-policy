@@ -362,11 +362,10 @@ groups:
     udp: 0
     mbps: 10
 - name: 📺 Bahamut
-  why: 只能用台湾出口
+  why: 只能用台湾出口，断线也不会换到别的地区
+  only: 🇼🇸 台湾节点
   options:
   - 🇼🇸 台湾节点
-  - 🚀 手动选择
-  - 🎯 全球直连
   pick:
     url: https://ani.gamer.com.tw/
     expected: '200'
