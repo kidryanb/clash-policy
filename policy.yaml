@@ -17,7 +17,7 @@ groups:
     url: https://www.gstatic.com/generate_204
     expected: '204'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
@@ -77,7 +77,7 @@ groups:
     url: https://api.anthropic.com/v1/models
     expected: '405'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
@@ -277,7 +277,7 @@ groups:
     udp: 0.2
     mbps: 5
     better: false
-    takeover: false
+    takeover: true
     unlock:
       site: chatgpt
       regions:
@@ -300,7 +300,7 @@ groups:
     url: https://gemini.google.com/
     expected: '200'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
@@ -319,7 +319,7 @@ groups:
     url: https://www.netflix.com/title/81280792
     expected: '405'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
@@ -338,7 +338,7 @@ groups:
     url: https://www.disneyplus.com/
     expected: '200'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
@@ -357,7 +357,7 @@ groups:
     url: https://www.tiktok.com/
     expected: '200'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
@@ -390,7 +390,7 @@ groups:
     url: https://www.youtube.com/generate_204
     expected: '204'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
@@ -418,7 +418,7 @@ groups:
     udp: 0
     mbps: 20
     better: false
-    takeover: once
+    takeover: true
     apply: true
 - name: 🇬 谷歌服务
   why: 名称被 VPS 的 google-check 使用，不要改
@@ -438,7 +438,7 @@ groups:
     - url: https://www.google.com/maps
       expected: '200'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     mbps: 10
     udp: 0
@@ -465,7 +465,7 @@ groups:
     url: https://www.gstatic.com/generate_204
     expected: '204'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
@@ -485,7 +485,7 @@ groups:
     url: https://www.gstatic.com/generate_204
     expected: '204'
     apply: true
-    takeover: once
+    takeover: true
     better: false
     udp: 0
     mbps: 10
